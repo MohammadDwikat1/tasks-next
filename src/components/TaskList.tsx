@@ -9,6 +9,7 @@ import { createTask, deleteTask, listTasks, updateTask } from "@/lib/api";
 import { useSession } from "@/lib/session";
 import { countOpen } from "@/lib/tasks";
 import type { LoadState, Task } from "@/lib/types";
+import Link from "next/link";
 
 export function TaskList() {
   const router = useRouter();
@@ -63,8 +64,8 @@ export function TaskList() {
         {tasks.map((task) => (
           <li key={task.id} className="flex items-center gap-3 rounded-md border p-3">
             <Checkbox checked={task.done} onCheckedChange={() => handleToggle(task)} />
-            <span className={task.done ? "flex-1 text-muted-foreground line-through" : "flex-1"}>{task.title}</span>
-            <Button variant="outline" size="sm" onClick={() => handleDelete(task.id)}>Delete</Button>
+<Link href={`/tasks/${task.id}`} className={ task.done  ? "flex-1 text-muted-foreground line-through"  : "flex-1" }>{task.title}</Link>       
+       <Button variant="outline" size="sm" onClick={() => handleDelete(task.id)}>Delete</Button>
           </li>
         ))}
       </ul>
